@@ -1,21 +1,32 @@
-# Resume AI Frontend
+# Resume AI: frontend
 
-A modern web frontend built with **Next.js** and **React** for Resume AI automation. Users can analyze resumes, generate cover letters, and scrape job data seamlessly.
+Next.js interface for [Resume AI API](https://github.com/Med-Amine-03/resime_api): upload a resume, read the LLM analysis report, download an improved version and generate a cover letter for a job offer.
 
-## 🚀 Features
+Live demo: [resume-frontend-indol.vercel.app](https://resume-frontend-indol.vercel.app/)
 
-- 🤖 AI-powered resume analysis
-- 📊 Detailed scoring and feedback
-- 💼 Job matching recommendations
-- 🎨 Modern, responsive UI
-- 🌙 Dark/Light mode support
-- 📱 Mobile-friendly design
+## Pages
 
-## 🛠️ Tech Stack
+| Page | What it does |
+|---|---|
+| `/upload` | Upload a resume (PDF or DOCX) |
+| `/report` | LLM analysis: strengths, weaknesses, suggested improvements, keywords |
+| `/success` | Download the improved resume |
+| `/jobs` | Job offers and cover letter generation |
+| `/login`, `/settings` | Account and preferences (Supabase authentication) |
 
-- **Framework:** Next.js 13
-- **Language:** TypeScript / JavaScript
-- **Styling:** Tailwind CSS, Shadcn/UI components
-- **Authentication:** Clerk
-- **API Interaction:** Fetch / Axios
-- **Markdown Rendering:** ReactMarkdown
+## Tech stack
+
+Next.js · React · TypeScript · Tailwind CSS · shadcn/ui · Supabase Auth · Vercel
+
+The backend (FastAPI, Llama 3 via Hugging Face Inference, Docker on Render) is in [resime_api](https://github.com/Med-Amine-03/resime_api).
+
+## Run it
+
+```bash
+git clone https://github.com/Med-Amine-03/resume_frontend.git
+cd resume_frontend
+npm install
+npm run dev   # http://localhost:3000
+```
+
+Set `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` in `.env.local` first.
